@@ -335,6 +335,16 @@ document.addEventListener("keydown", (event) => {
 });
 byId("undo").addEventListener("click", undo);
 
+function scrollPage(to) { scrollTo({ top: to, behavior: isCalm.matches ? "auto" : "smooth" }); }
+byId("help").addEventListener("click", () => {
+  byId("how").focus({ preventScroll: true });
+  scrollPage(byId("about").getBoundingClientRect().top + scrollY);
+});
+byId("back").addEventListener("click", () => {
+  byId("help").focus({ preventScroll: true });
+  scrollPage(0);
+});
+
 // MARK: A ladder too long for the screen is pulled down to see its first words
 
 function setPull(to, time = 0) {

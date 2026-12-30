@@ -75,7 +75,8 @@ h1 { font-size: 14px; font-weight: 800; line-height: 1.3; }
 .best { font-size: 13px; font-weight: 800; line-height: 1; transition: transform 0.45s var(--smooth); }
 .none .steps { opacity: 0; }
 .none .best { transform: translateY(-14px); }
-.round { justify-self: end; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, currentColor 16%, transparent); transition: opacity 0.2s; }
+.rounds { justify-self: end; display: flex; gap: 8px; }
+.round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, currentColor 16%, transparent); transition: opacity 0.2s; }
 .round svg { width: 23px; height: 23px; }
 .round:disabled { opacity: 0.45; cursor: default; }
 button:not(:disabled):active, #store:active { opacity: 0.6; }
@@ -171,6 +172,8 @@ button:not(:disabled):active, #store:active { opacity: 0.6; }
 #about p { margin-top: 14px; max-width: 34em; }
 #about p + h2 { margin-top: 40px; }
 #about a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+#how:focus-visible { outline: none; }
+#back { display: block; height: 48px; margin: 22px 0 48px; padding: 0 22px; border-radius: 24px; background: var(--hot); color: var(--hot-ink); font-size: 17px; font-weight: 800; }
 #about .small { margin-top: 32px; font-size: 15px; }
 #about .small a { margin-right: 18px; }
 #about figure { order: -1; }

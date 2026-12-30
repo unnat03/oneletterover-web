@@ -20,9 +20,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"One Letter Over","url":"https://oneletterover.com/"}</script>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon-large.png">
-<link rel="stylesheet" href="play.css">
-<script src="words.js"></script>
-<script src="logic.js"></script>
+<link rel="stylesheet" href="play.css?v=7cdb95f2">
+<script src="words.js?v=f0e5d2e1"></script>
+<script src="logic.js?v=e274f295"></script>
 <script>document.documentElement.style.setProperty("--first", firstColor(ladder(dayNumber())));</script>
 </head>
 <body>
@@ -34,9 +34,14 @@
     <header class="top">
       <div><h1>One Letter Over</h1><p class="date"></p></div>
       <div class="count" role="img"><b class="steps"></b><span class="best"></span></div>
-      <button id="undo" class="round" aria-label="Undo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></svg>
-      </button>
+      <div class="rounds">
+        <button id="help" class="round" aria-label="How to play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.6a4 4 0 1 1 5.9 3.5c-1.2.7-1.9 1.4-1.9 2.9M12 19.4v.1"/></svg>
+        </button>
+        <button id="undo" class="round" aria-label="Undo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></svg>
+        </button>
+      </div>
     </header>
     <div class="bottom">
       <div class="goal">
@@ -74,10 +79,11 @@
 
 <section id="about" aria-labelledby="how">
   <div class="words">
-    <h2 id="how">How to play</h2>
+    <h2 id="how" tabindex="-1">How to play</h2>
     <p>Get from the first word to the last by changing one letter at a time. Every step has to be a real word, and you can't use the same word twice.</p>
     <p>Tap a letter, then the one you want instead. The more letters match the last word, the warmer the color gets.</p>
     <p>Any route counts. If you want a challenge, try to match the fewest steps possible. A new ladder arrives every day at midnight, your time.</p>
+    <button id="back">Back to the game</button>
     <h2>What is a word ladder?</h2>
     <p>It's a word puzzle Lewis Carroll, the author of Alice's Adventures in Wonderland, came up with in 1877. He called it Doublets.</p>
     <p>Want more? <a href="https://apps.apple.com/app/apple-store/id6851014242?pt=122701287&amp;ct=Web%20game&amp;mt=8">One Letter Over for iPhone</a> adds streaks, practice and past ladders. It's free, with ads.</p>
@@ -95,6 +101,6 @@
   </figure>
 </section>
 <noscript><p class="noscript">Today's ladder needs JavaScript.</p></noscript>
-<script src="play.js"></script>
+<script src="play.js?v=63c17d20"></script>
 </body>
 </html>
