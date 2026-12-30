@@ -1,0 +1,172 @@
+/* "Warmer", as in the app: Theme.swift, LadderBands.swift, PlayView.swift and Keyboard.swift. */
+:root {
+  --hot: #f26a33;
+  --hot-ink: #260e04;
+  /* Apple's SF where there is one. Elsewhere a wide font the system already has. */
+  --plain: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --black: -apple-system, BlinkMacSystemFont, "Arial Black", Roboto, sans-serif;
+  --light: -apple-system, BlinkMacSystemFont, Verdana, Roboto, sans-serif;
+  /* SwiftUI's .smooth: a spring that settles without a bounce. */
+  --smooth: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --time: 0.65s;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --smooth: linear(0, 0.063, 0.193, 0.338, 0.475, 0.594, 0.691, 0.769, 0.829, 0.875, 0.909, 0.935, 0.953, 0.967, 0.977,
+      0.984, 0.989, 0.992, 0.995, 0.998, 1);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: var(--hot); overscroll-behavior: none; }
+body { font: 700 16px/1.25 var(--plain); color: var(--hot-ink); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.noscript { padding: 24px; }
+
+#app { position: relative; height: 100vh; height: 100dvh; min-height: 440px; overflow: hidden; }
+
+/* Safari on iPhone gives the strip behind the clock the colour of what is pinned to the top edge. */
+#edge { position: fixed; top: 0; left: 0; right: 0; height: 8px; background: var(--first); pointer-events: none; }
+
+/* Bands. Each is a tall block whose lower edge moves; the one before lies on top and lifts off it. Only transforms move. */
+#stage { position: absolute; top: 0; left: 0; width: 100%; overflow: hidden; touch-action: pinch-zoom; }
+#bands { list-style: none; position: absolute; inset: 0; isolation: isolate; }
+.band, #cap { position: absolute; left: 0; top: 0; width: 100%; height: var(--tall); transition: transform var(--time) var(--smooth); }
+.row, .glyph, .message { transition: transform var(--time) var(--smooth); }
+.band { pointer-events: none; }
+.band.current { pointer-events: auto; }
+.row { position: absolute; bottom: 0; left: 50%; width: var(--row); margin-left: calc(var(--row) / -2); margin-bottom: calc(var(--tile) / -2); display: flex; height: var(--tile); }
+.row > div { display: flex; flex: 1; }
+.cell { position: relative; flex: 1; }
+.letter { position: absolute; inset: 0; width: 100%; border-radius: 20px; }
+.letter:focus-visible { outline-offset: -5px; }
+.face { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; place-items: center; pointer-events: none; transition: opacity 0.12s ease-out; }
+.letter:active + .face { opacity: 0.6; }
+/* What a screen reader calls a finished word, as wide as its band. */
+.name { position: absolute; bottom: 0; left: 0; right: 0; height: 38px; overflow: hidden; color: transparent; }
+.glyph { display: grid; place-items: center; font-size: var(--size); line-height: 1; }
+.glyph span { grid-area: 1 / 1; font-family: var(--black); font-weight: 900; font-stretch: 119%; transform: scaleX(var(--stretch, 1)); text-box: trim-both cap alphabetic; opacity: 0; transition: opacity 0.15s ease-out; }
+.glyph .regular { font-family: var(--light); font-weight: 400; }
+/* One weight is solid while the other comes or goes, so a letter never looks washed out. */
+.glyph.bold span:not(.regular), .glyph:not(.bold) .regular { opacity: 1; }
+.glyph.bold .regular { transition: opacity 0.05s linear 0.15s; }
+.glyph:not(.bold) .regular { transition: opacity 0.05s linear; }
+.pick { position: absolute; inset: 0 3px; display: grid; grid-template: 100% / 100%; place-items: center; border-radius: 20px; background: var(--ink); color: var(--color); opacity: 0; transition: opacity 0.12s ease-out; }
+.letter[aria-pressed="true"] + .face .pick { opacity: 1; }
+.message { position: absolute; bottom: 0; left: 0; right: 0; height: 0; display: grid; place-content: center; white-space: nowrap; pointer-events: none; font-size: clamp(13px, 4.1vw, 16px); }
+.band:not(.current) .message { visibility: hidden; }
+.arriving .glyph { animation: arrive 0.3s ease-out 0.1s backwards; }
+@keyframes arrive { from { opacity: 0; } }
+
+/* The two states of the page. The old text goes before the new comes, so they never show through each other. */
+.page { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; transition: opacity 0.3s ease-out 0.18s; }
+.page[inert] { opacity: 0; visibility: hidden; transition: opacity 0.15s ease-out, visibility 0s 0.15s; }
+.page:not([inert]) :is(button, a) { pointer-events: auto; }
+.page > .top { color: var(--top-ink); }
+#playing .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(env(safe-area-inset-top) + 6px) 16px 6px; }
+h1 { font-size: 14px; font-weight: 800; line-height: 1.3; }
+.date { font-weight: 600; line-height: 1.3; font-size: 13px; }
+.count { height: 44px; min-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.steps { font: 900 30px/1 var(--black); font-stretch: 132%; text-box: trim-both cap alphabetic; font-variant-numeric: tabular-nums; }
+.best { font-size: 13px; font-weight: 800; line-height: 1; transition: transform 0.45s var(--smooth); }
+.none .steps { opacity: 0; }
+.none .best { transform: translateY(-14px); }
+.round { justify-self: end; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, currentColor 16%, transparent); transition: opacity 0.2s; }
+.round svg { width: 23px; height: 23px; }
+.round:disabled { opacity: 0.45; cursor: default; }
+button:not(:disabled):active, #store:active { opacity: 0.6; }
+
+#playing .bottom { padding: 12px 12px calc(max(env(safe-area-inset-bottom), 14px) + 6px); }
+.reach { text-align: center; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+#target { display: flex; width: var(--row); margin: 0 auto 18px; font: 900 min(15vw, 58px)/1 var(--black); font-stretch: 119%; }
+#target span { flex: 1; text-align: center; transform: scaleX(var(--stretch, 1)); text-box: trim-both cap alphabetic; }
+.counts { display: none; }
+#keyboard { --key: min(48px, (100vw - 24px - 36px) / 10); display: grid; gap: 6px; justify-content: center; }
+#keyboard div { display: flex; gap: 4px; justify-content: center; }
+.key { position: relative; width: var(--key); height: 48px; border-radius: 9px; font-size: 21px; background: color-mix(in srgb, var(--hot-ink) 13%, transparent); transition: opacity 0.12s ease-out; }
+.key::after { content: ""; position: absolute; inset: -3px -2px; }
+.key.typed { opacity: 0.6; }
+
+#solved .top { padding: calc(env(safe-area-inset-top) + 20px) 24px 12px; }
+#headline { font: 900 clamp(26px, 9vw, 36px)/1.1 var(--black); font-stretch: 132%; letter-spacing: -0.5px; white-space: nowrap; }
+#headline:focus-visible { outline: none; }
+#summary { margin-top: 5px; font-weight: 600; }
+#solved .bottom { padding: 14px 24px calc(max(env(safe-area-inset-bottom), 14px) + 10px); }
+#countdown { text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.buttons { display: flex; gap: 12px; }
+.pill { flex: 1; min-width: 0; height: 58px; border-radius: 29px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--hot-ink); color: #fff; font-size: 20px; font-weight: 800; white-space: nowrap; }
+.pill:focus-visible { outline-color: var(--hot-ink); }
+.pill[hidden] { display: none; }
+.pill svg { width: 24px; height: 24px; flex: none; }
+/* A new day: its ladder is the main button, and Share steps aside. */
+#next:not([hidden]) + #share { flex: 0 0 58px; background: color-mix(in srgb, var(--hot-ink) 13%, transparent); color: var(--hot-ink); }
+#next:not([hidden]) + #share span { display: none; }
+#store { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px; border-radius: 22px; color: inherit; text-decoration: none; background: color-mix(in srgb, var(--hot-ink) 13%, transparent); font-size: 14px; font-weight: 600; }
+#store img { border-radius: 12px; flex: none; }
+#store b { display: block; font-size: 16px; font-weight: 800; }
+
+@media (hover: hover) {
+  .letter { transition: background-color 0.12s; }
+  .current .letter:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+  .key:hover, #store:hover { background: color-mix(in srgb, var(--hot-ink) 20%, transparent); }
+}
+
+/* Short phones: Safari's bars leave little room. */
+@media (max-width: 699px) and (max-height: 700px) {
+  .key { height: 44px; }
+  #playing .bottom { padding-top: 10px; }
+  #target { margin-bottom: 14px; font-size: min(13vw, 50px); }
+}
+@media (max-width: 699px) and (max-height: 560px) {
+  .key { height: 38px; }
+  .reach { display: none; }
+}
+
+/* Two halves, like an open iPhone Duo: the ladder, and beside it everything else. */
+@media (min-width: 700px) {
+  #edge { background: var(--hot); }
+  #stage { width: 50%; padding-left: env(safe-area-inset-left); }
+  .page { left: 50%; padding: clamp(16px, 4vh, 44px) max(24px, (50vw - 536px) / 2, env(safe-area-inset-right)) clamp(16px, 4vh, 44px) max(24px, (50vw - 536px) / 2); }
+  .page > .top { color: inherit; }
+  #playing .top, #solved .top, #playing .bottom, #solved .bottom { padding: 0; }
+  #playing .top { grid-template-columns: 1fr auto; }
+  h1 { font-size: 17px; }
+  .date { font-size: 15px; }
+  .top .count { display: none; }
+  #playing .bottom { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: clamp(10px, 5vh, 56px); }
+  .reach { text-align: left; font-size: 20px; margin-bottom: clamp(10px, 2.4vh, 22px); }
+  #target { width: auto; margin: 0; gap: 0.06em; font-size: clamp(48px, min(13vh, 10vw), 112px); }
+  #target span { flex: none; }
+  .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .counts .count { height: auto; align-items: flex-start; gap: 12px; }
+  .counts .steps, .counts .fewest { font: 900 clamp(34px, 10vh, 88px)/1 var(--black); font-stretch: 132%; letter-spacing: -1.5px; text-box: trim-both cap alphabetic; }
+  .counts span { font-size: clamp(15px, 2.4vh, 20px); font-weight: 800; }
+  .counts .none .steps { opacity: 1; }
+  #keyboard { --key: min(50px, (50vw - 48px - 36px - env(safe-area-inset-right)) / 10); justify-content: stretch; }
+  .key { height: clamp(34px, 6.4vh, 52px); }
+  #headline { font-size: clamp(38px, min(5.4vw, 10vh), 76px); line-height: 1; letter-spacing: -0.03em; white-space: pre-line; }
+  #summary { font-size: clamp(16px, 2.4vh, 20px); margin-top: 14px; }
+  #solved .counts .steps, #solved .counts .fewest { font-size: clamp(38px, 12vh, 110px); }
+  #countdown { text-align: left; font-size: 18px; }
+}
+
+/* A phone held sideways: the counts go back to the top. */
+@media (min-width: 700px) and (max-height: 480px) {
+  #app { min-height: 300px; }
+  .counts { display: none; }
+  #playing .top { grid-template-columns: 1fr auto 1fr; }
+  .top .count { display: flex; }
+  .reach { font-size: 15px; }
+  #headline { font-size: 34px; white-space: nowrap; }
+  #summary { font-size: 16px; margin-top: 8px; }
+}
+
+.still, .still *, .new, .new * { transition: none !important; }
+.still * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .band, .row, .glyph, #cap, .best, .message { transition: none; }
+}

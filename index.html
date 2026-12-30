@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Letter Over: today's word ladder</title>
+<meta name="description" content="Change one letter at a time to get from the first word to the last. A new ladder every day.">
+<meta name="theme-color" content="#F26A33">
+<link rel="canonical" href="https://oneletterover.com/">
+<meta property="og:title" content="One Letter Over: today's word ladder">
+<meta property="og:description" content="Change one letter at a time. Can you reach today's word?">
+<meta property="og:url" content="https://oneletterover.com/">
+<meta property="og:image" content="https://oneletterover.com/icon-large.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-large.png">
+<link rel="stylesheet" href="play.css">
+<script src="words.js"></script>
+<script src="logic.js"></script>
+<script>document.documentElement.style.setProperty("--first", firstColor(ladder(dayNumber())));</script>
+</head>
+<body>
+<main id="app" class="still">
+  <div id="edge"></div>
+  <div id="stage"><ol id="bands" aria-label="Your ladder"></ol><div id="cap"></div></div>
+
+  <div id="playing" class="page">
+    <header class="top">
+      <div><h1>One Letter Over</h1><p class="date"></p></div>
+      <div class="count" role="img"><b class="steps"></b><span class="best"></span></div>
+      <button id="undo" class="round" aria-label="Undo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></svg>
+      </button>
+    </header>
+    <div class="bottom">
+      <div class="goal">
+        <p class="reach">Reach this word</p>
+        <p id="target"></p>
+      </div>
+      <div class="counts"></div>
+      <div id="keyboard" role="group" aria-label="Keyboard"></div>
+    </div>
+  </div>
+
+  <div id="solved" class="page" inert>
+    <div class="top">
+      <h2 id="headline" tabindex="-1"></h2>
+      <p id="summary"></p>
+    </div>
+    <div class="counts"></div>
+    <div class="bottom">
+      <p id="countdown"></p>
+      <div class="buttons">
+        <button id="next" class="pill" hidden>Next ladder</button>
+        <button id="share" class="pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>
+          <span>Share</span>
+        </button>
+      </div>
+      <a id="store" href="https://apps.apple.com/app/id6851014242">
+        <img src="icon.png" alt="" width="48" height="48">
+        <span><b>One Letter Over on the App Store</b>Streaks, practice and past ladders</span>
+      </a>
+    </div>
+  </div>
+  <p id="live" class="heard" role="status"></p>
+</main>
+<noscript><p class="noscript">Today's ladder needs JavaScript.</p></noscript>
+<script src="play.js"></script>
+</body>
+</html>
