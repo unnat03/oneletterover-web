@@ -363,7 +363,11 @@ for (const end of ["pointerup", "pointercancel"]) {
   });
 }
 stage.addEventListener("click", (event) => { if (drag?.moved) event.stopPropagation(); }, true);
-stage.addEventListener("wheel", (event) => { if (overflow) setPull(pull - event.deltaY); }, { passive: true });
+stage.addEventListener("wheel", (event) => {
+  const before = pull;
+  if (overflow) setPull(pull - event.deltaY);
+  if (pull !== before) event.preventDefault();   // the page scrolls only once the ladder can't
+}, { passive: false });
 
 // MARK: Solved
 

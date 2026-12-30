@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>One Letter Over: today's word ladder</title>
-<meta name="description" content="Change one letter at a time to get from the first word to the last. A new ladder every day.">
+<title>One Letter Over: Daily Word Ladder Game</title>
+<meta name="description" content="A free word ladder every day. Change one letter at a time to get from the first word to the last. Play in your browser, with no sign-up or ads.">
 <meta name="theme-color" content="#F26A33">
 <link rel="canonical" href="https://oneletterover.com/">
 <meta property="og:title" content="One Letter Over: today's word ladder">
@@ -17,6 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A word ladder in bands of color: COLD, CORD, WORD, a blank step, then WARM.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"One Letter Over","url":"https://oneletterover.com/"}</script>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon-large.png">
 <link rel="stylesheet" href="play.css">
@@ -70,6 +71,29 @@
   </div>
   <p id="live" class="heard" role="status"></p>
 </main>
+
+<section id="about" aria-labelledby="how">
+  <div class="words">
+    <h2 id="how">How to play</h2>
+    <p>Get from the first word to the last by changing one letter at a time. Every step has to be a real word, and you can't use the same word twice.</p>
+    <p>Tap a letter, then the one you want instead. The more letters match the last word, the warmer the color gets.</p>
+    <p>Any route counts. If you want a challenge, try to match the fewest steps possible. A new ladder arrives every day at midnight, your time.</p>
+    <h2>What is a word ladder?</h2>
+    <p>It's a word puzzle Lewis Carroll, the author of Alice's Adventures in Wonderland, came up with in 1877. He called it Doublets.</p>
+    <p>Want more? <a href="https://apps.apple.com/app/apple-store/id6851014242?pt=122701287&amp;ct=Web%20game&amp;mt=8">One Letter Over for iPhone</a> adds streaks, practice and past ladders. It's free, with ads.</p>
+    <p class="small"><a href="https://unnat03.github.io/oneletterover/">Support</a> <a href="https://unnat03.github.io/oneletterover/privacy.html">Privacy</a></p>
+  </div>
+  <figure>
+    <figcaption>From COLD to WARM in four steps</figcaption>
+    <ol>
+      <li>COLD</li>
+      <li>CO<b>R</b>D</li>
+      <li><b>W</b>ORD</li>
+      <li>W<b>A</b>RD</li>
+      <li>WAR<b>M</b></li>
+    </ol>
+  </figure>
+</section>
 <noscript><p class="noscript">Today's ladder needs JavaScript.</p></noscript>
 <script src="play.js"></script>
 </body>
